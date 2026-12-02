@@ -27,8 +27,6 @@ export default defineConfig({
 		icon(),
 	],
 	redirects: {
-		'/blog/ana-chiikawa-jet-schedule-guide/': 'https://yomileeblog.com/site/chiikawajet/',
-		'/blog/ana-chiikawa-jet-schedule-guide': 'https://yomileeblog.com/site/chiikawajet/',
 		'/blog/20261101-chiikawa-jet-schedule/': 'https://yomileeblog.com/site/chiikawajet/',
 		'/blog/20261101-chiikawa-jet-schedule': 'https://yomileeblog.com/site/chiikawajet/',
 		'/blog/20261026-chiikawa-jet-schedule/': 'https://yomileeblog.com/site/chiikawajet/',
