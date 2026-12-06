@@ -43,7 +43,7 @@ const POSITION_SLOTS: Record<string, string> = {
 const targetSlot = slot || POSITION_SLOTS[position] || '4644769398';
 
 const AMAZON_TAG = 'teluis-22';
-const RAKUTEN_AFF_ID = '59cee293.4a6c5500.59cee294.af50e2ea';
+const RAKUTEN_AFF_ID = '5a39a069.732141c2.5a39a06a.f9ab64de';
 
 const campaigns = campaignsData.campaigns || [];
 const rakutenSale = campaigns.find(c => c.provider === 'rakuten');
@@ -260,6 +260,12 @@ const isSaleSwitchableBottom = renderType === 'adsense' && selectedType === 'mix
       format={format}
       autoPush={!isSaleSwitchableBottom}
     />
+    <div class="admax-mobile-inline" aria-label="広告">
+      <script is:inline src="https://adm.shinobi.jp/s/ead85c5cd9b3d658603fbb5e43bf0926"></script>
+    </div>
+    <div class="admax-pc-inline" aria-label="広告">
+      <script is:inline src="https://adm.shinobi.jp/s/fd0aedad03c18f8f8788dc7853e004ec"></script>
+    </div>
     {isSaleSwitchableBottom && (
       <script is:inline>
         (() => {
