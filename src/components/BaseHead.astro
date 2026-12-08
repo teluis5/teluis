@@ -61,13 +61,15 @@ const websiteSchema = {
   } catch (e) {}
 
   if (isAdmin) {
+    w.__teluis_admin = true;
+    d.documentElement.dataset.teluisAdmin = 'true';
     w[l] = w[l] || [];
-    console.info('[Admin Mode] GTMの読み込みをスキップしました (自アクセス除外中)');
+    console.info('[Admin Mode] GTM・AdSenseの読み込みをスキップしました (管理者モード)');
     function showAdminBadge() {
       if (d.getElementById('admin-badge')) return;
       var b = d.createElement('div');
       b.id = 'admin-badge';
-      b.innerHTML = '🛡️ 計測停止中';
+      b.innerHTML = '🛡️ 計測・広告停止中';
       b.title = '管理者除外中。タップで解除できます';
       b.style.cssText = 'position:fixed;top:10px;left:10px;z-index:999999;background:rgba(220,38,38,0.92);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px;box-shadow:0 2px 8px rgba(0,0,0,0.25);pointer-events:auto;cursor:pointer;user-select:none;backdrop-filter:blur(4px);letter-spacing:0.02em;';
       b.onclick = function() {
@@ -142,8 +144,16 @@ const websiteSchema = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={new URL(image.src, Astro.url)} />
 
-<!-- Google AdSense Script (審査確認用コードのみ保持・広告表示は審査合格まで一時停止) -->
-<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8011635154814608" crossorigin="anonymous"></script>
+<!-- Google AdSense Script (管理者表示中は読み込まない) -->
+<script is:inline>
+if (!window.__teluis_admin && document.cookie.indexOf('teluis_admin=true') === -1) {
+  var ads = document.createElement('script');
+  ads.async = true;
+  ads.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8011635154814608';
+  ads.crossOrigin = 'anonymous';
+  document.head.appendChild(ads);
+}
+</script>
 <!-- アンカー広告（審査合格後に有効化）
 <script is:inline>
 	(adsbygoogle = window.adsbygoogle || []).push({
