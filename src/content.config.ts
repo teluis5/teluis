@@ -16,6 +16,7 @@ const blog = defineCollection({
 			heroImage: z.optional(image()),
 			categories: z.array(z.string()).optional(),
 			draft: z.boolean().optional(),
+			hideInArticleAds: z.boolean().optional(),
 		}),
 });
 

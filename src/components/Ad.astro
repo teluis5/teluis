@@ -15,6 +15,7 @@ interface Props {
   eventText?: string;
   eventUrl?: string;
   disableAdsense?: boolean;
+  hideInArticleAds?: boolean;
   format?: 'auto' | 'autorelaxed';
 }
 
@@ -41,6 +42,7 @@ const {
   eventText,
   eventUrl,
   disableAdsense = false,
+  hideInArticleAds = false,
   format = 'auto',
 } = Astro.props;
 
@@ -593,7 +595,7 @@ const isSaleSwitchableBottom = renderType === 'adsense' && selectedType === 'mix
 </script>
 
 <!-- 4. 記事内H2前 動的挿入スクリプト（AdSense + セール期間中の一部楽天/Amazon切り替え） -->
-{position === 'bottom' && (
+{position === 'bottom' && !hideInArticleAds && (
   <script is:inline define:vars={{ isAdEnabled, showYomileeFirstH2Ad, client, slotId: targetSlot }}>
     (() => {
       if (window.__adsense_h2_injected__) return;
