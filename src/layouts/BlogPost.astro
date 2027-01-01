@@ -212,7 +212,9 @@ const articleSchema = {
 				font-weight: 700;
 				font-size: 1.1rem;
 			}
-			.prose blockquote.twitter-tweet {
+			.prose :global(blockquote.twitter-tweet) { min-width: 0;
+				max-width: 100%;
+				overflow-wrap: anywhere;
 				background: transparent;
 				border: none;
 				padding: 0;
@@ -336,10 +338,10 @@ const articleSchema = {
 					</div>
 					
 					<div class="prose google-anno-skip">
+						<slot />
 						<div id="toc-wrapper">
 							{headings && <TableOfContents headings={headings} />}
 						</div>
-						<slot />
 						
 						<!-- 記事下広告枠（まとめ直後・シェアボタン前） -->
 						<Ad position="bottom" hideInArticleAds={hideInArticleAds} />
@@ -349,23 +351,10 @@ const articleSchema = {
 						<RelatedPosts currentSlug={currentSlug} categories={categories} />
 					</div>
 
-					<script is:inline>
-						(() => {
-							const toc = document.getElementById('toc-wrapper');
-							if (!toc) return;
-							if (!toc.querySelector('.toc-container')) return;
-							
-							// 記事本文(.prose)内の最初の見出し(h2, h3, h4)を取得
-							const firstHeading = document.querySelector('.prose h2, .prose h3, .prose h4');
-							if (firstHeading && firstHeading.parentNode && toc.nextElementSibling !== firstHeading) {
-								firstHeading.parentNode.insertBefore(toc, firstHeading);
-							}
-						})();
-					</script>
 				</article>
 
 				<!-- サイドバー (右カラム) -->
-				<Sidebar />
+				<Sidebar headings={headings ?? []} currentCategories={categories ?? []} />
 			</div>
 		</main>
 		<Footer />
@@ -373,14 +362,6 @@ const articleSchema = {
 		<CodeEnhancer />
 		<script>
 			document.addEventListener('DOMContentLoaded', () => {
-				const toc = document.getElementById('toc-wrapper');
-				if (toc && toc.querySelector('.toc-container')) {
-					const firstHeading = document.querySelector('.prose h2, .prose h3, .prose h4');
-					if (firstHeading && firstHeading.parentNode && toc.nextElementSibling !== firstHeading) {
-						firstHeading.parentNode.insertBefore(toc, firstHeading);
-					}
-				}
-
 				// 記事内画像の非同期・遅延読み込み補完
 				const proseImages = document.querySelectorAll('.prose img');
 				proseImages.forEach(img => {
